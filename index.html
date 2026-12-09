@@ -1278,7 +1278,8 @@ const APROVADOS_PM = ["Frame-1437253672-1-1-1","Frame-1437253672-1-1-1-1","Frame
   .map(n=>`https://institutosouto.com.br/wp-content/uploads/2026/03/${n}.webp`);
 const APROVADOS_GM = Array.from({length:24},(_,i)=>`https://institutosouto.com.br/wp-content/webp-express/webp-images/uploads/2026/09/Prancheta-${i+1}.png.webp`);
 /* intercala: 3 da GM, 1 da PM */
-const APROVADOS = []; { let p=0; APROVADOS_GM.forEach((g,i)=>{ APROVADOS.push(g); if(i%3===2 && p<APROVADOS_PM.length) APROVADOS.push(APROVADOS_PM[p++]); }); }
+const APROVADOS_LOCAL = Array.from({length:8},(_,i)=>`img/aprovado-${i+1}.webp`);
+const APROVADOS = []; { let p=0, q=0; APROVADOS_GM.forEach((g,i)=>{ if(i%3===0 && q<APROVADOS_LOCAL.length) APROVADOS.push(APROVADOS_LOCAL[q++]); APROVADOS.push(g); if(i%3===2 && p<APROVADOS_PM.length) APROVADOS.push(APROVADOS_PM[p++]); }); }
 
 /* Demonstrações da plataforma (img/videos) */
 const GIFS = [
@@ -1319,8 +1320,8 @@ const waURL = `https://wa.me/${WHATS}?text=${encodeURIComponent(WA_MSG)}`;
 $$(".js-wa").forEach(a=>{a.href=waURL;a.target="_blank";a.rel="noopener"});
 $$(".js-buy").forEach(a=>{a.href=CHECKOUT||waURL;});
 
-$("#aprTrack").innerHTML = [...APROVADOS,...APROVADOS].map(src=>`<div class="ap"><img src="${src}" alt="Aluno aprovado com o Prof. Ismael Souto" loading="lazy"><span>Aprovado</span></div>`).join("");
-const row = arr=>[...arr.slice(0,14),...arr.slice(0,14)].map(s=>`<img src="${s}" alt="" loading="lazy">`).join("");
+$("#aprTrack").innerHTML = [...APROVADOS,...APROVADOS].map(src=>`<div class="ap"><img src="${src}" alt="Aluno aprovado com o Prof. Ismael Souto" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span>Aprovado</span></div>`).join("");
+const row = arr=>[...arr.slice(0,14),...arr.slice(0,14)].map(s=>`<img src="${s}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join("");
 $("#platBg").innerHTML = `<div class="row">${row(APROVADOS)}</div><div class="row rev">${row([...APROVADOS].reverse())}</div>`;
 
 $("#gcards").innerHTML = GIFS.map((g,i)=>`
@@ -1394,7 +1395,7 @@ addEventListener("resize",onScroll); onScroll();
 
 /* ===== HERO: policiais da PMES passando atrás do Ismael ===== */
 (()=>{ const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const RES = APROVADOS_PM;
+  const RES = APROVADOS_LOCAL;
   const set = FOTOS_PMES.map((s,i)=>`<div class="pn"><img data-src="${s}" alt="" width="300" height="400" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" onload="this.classList.add('iok')" onerror="this.onerror=null;this.src='${RES[i%RES.length]}'"></div>`).join("");
   document.querySelectorAll("[data-guardas]").forEach(t=>{ t.innerHTML = set.repeat(3); t.style.setProperty("--dur", 7*FOTOS_PMES.length/2.67+"s"); });
   const soltar=()=>document.querySelectorAll(".pn img[data-src]").forEach(i=>{ i.src=i.dataset.src; i.removeAttribute("data-src"); });
